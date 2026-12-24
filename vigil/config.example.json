@@ -1,0 +1,15 @@
+{
+  "ha_url": "https://homeassistant.example.invalid:8123",
+  "allow_http": false,
+  "ha_ca_file": null,
+  "ha_token": "REPLACE_LOCALLY",
+  "vu_key": "REPLACE_LOCALLY",
+  "poll_seconds": 5,
+  "max_age_seconds": 300,
+  "dials": {
+    "solar": {"uid": "A001", "entity": "sensor.replace_solar", "sign": 1},
+    "home": {"uid": "A002", "entity": "sensor.replace_home", "sign": 1},
+    "battery": {"uid": "A003", "entity": "sensor.replace_battery", "sign": 1},
+    "grid": {"uid": "A004", "entity": "sensor.replace_grid", "sign": 1}
+  }
+}

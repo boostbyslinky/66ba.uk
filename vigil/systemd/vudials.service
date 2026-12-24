@@ -1,0 +1,18 @@
+[Unit]
+Description=Local VU1 server
+After=network.target
+
+[Service]
+User=vudials
+Group=vudials
+Environment=HOME=/var/lib/vudials
+WorkingDirectory=/var/lib/vudials/VU-Server
+ExecStart=/var/lib/vudials/VU-Server/.venv/bin/python /var/lib/vudials/VU-Server/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

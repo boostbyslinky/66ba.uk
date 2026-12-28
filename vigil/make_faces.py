@@ -46,7 +46,9 @@ def base():
     return i,ImageDraw.Draw(i)
 def scale(draw,role,lo,hi):
     grid=role=="grid"
-    if role=="home":
+    if role=="grid":
+        ticks=[(v,True) for v in (-10,-5,-1,0,1,5,10)]+[(v,False) for v in (-7.5,-2.5,-.5,.5,2.5,7.5)]
+    elif role=="home":
         ticks=sorted([(v,True) for v in HOME_MAJOR_TICKS]+[(v,False) for v in HOME_MINOR_TICKS])
     elif role=="solar":
         ticks=sorted([(v,True) for v in SOLAR_MAJOR_TICKS]+[(v,False) for v in SOLAR_MINOR_TICKS])

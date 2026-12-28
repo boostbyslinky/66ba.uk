@@ -43,8 +43,15 @@ class TestMapping(unittest.TestCase):
         self.assertEqual(d.scale(d.reading(state(80,"%"),"battery"),"battery"),(80,False))
     def test_grid_center_and_polarity(self):
         self.assertEqual(d.scale(0,"grid"),(50,False))
-        self.assertEqual(d.scale(d.reading(state(8000,"W"),"grid",-1),"grid"),(10,False))
-        self.assertEqual(d.scale(d.reading(state(8000,"W"),"grid",1),"grid"),(90,False))
+        self.assertEqual(d.scale(d.reading(state(8000,"W"),"grid",-1),"grid"),(6,False))
+        self.assertEqual(d.scale(d.reading(state(8000,"W"),"grid",1),"grid"),(94,False))
+    def test_grid_nonlinear_endpoints(self):
+        for kw,position in [(-10,0),(-1,25),(-.5,38),(0,50),(.5,62),(1,75),(10,100)]:
+            self.assertEqual(d.scale(kw,"grid"),(position,False))
+        values=[d.scale_fraction(x/100,"grid") for x in range(-1000,1001)]
+        self.assertTrue(all(a<b for a,b in zip(values,values[1:])))
+        for x in range(1001):
+            self.assertAlmostEqual(d.scale_fraction(x/100,"grid")+d.scale_fraction(-x/100,"grid"),1)
     def test_overrange(self):
         self.assertEqual(d.scale(7,"solar"),(100,True))
         self.assertEqual(d.scale(-12,"grid"),(0,True))

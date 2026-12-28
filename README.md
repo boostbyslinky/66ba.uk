@@ -4,7 +4,10 @@ Versioned software and technical documentation for 66BA home infrastructure proj
 
 | Project | Description | Current version |
 | --- | --- | --- |
-| [Vigil](vigil/README.md) | Physical, four-gauge energy instrumentation powered by a Raspberry Pi and Home Assistant. | 0.1.8 |
+| [Vigil](vigil/README.md) | Physical, four-gauge energy instrumentation powered by a Raspberry Pi and Home Assistant. | 0.1.9 |
+| [Argus Energy Observatory](argus-observatory/README.md) | Local web dashboard, focused analytics and cycling TV wallboard using the same telemetry. | Phase 2 (2026-12-27) |
+
+[Doohickey hardware inventory and shopping list](SHOPPING-LIST.md) — physical instruments, Argus host, enclosure and optional LG TV client.
 
 ## Repository policy
 

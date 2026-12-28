@@ -3,14 +3,14 @@
 ## Existing commissioned installation (recommended)
 Do not reinstall VU Server, recreate keys, change the network, or overwrite the live configuration to upgrade Vigil.
 
-For an upgrade from 0.1.7 to 0.1.8, copy the project directory to Argus, change into the directory containing `upgrade.sh` and run:
+For an upgrade from 0.1.7 or 0.1.8 to 0.1.9 (or reinstall of 0.1.9), copy the project directory to Argus, change into the directory containing `upgrade.sh` and run:
 
 ```sh
 sudo bash upgrade.sh
 sudo -u vigil python3 /opt/vigil/vigil.py check
 ```
 
-The script validates the installed version and VU server, backs up the previous application and faces, temporarily stops the service, checks real telemetry, applies one real-data update and restores the previous active/stopped state. It attempts rollback on failure; inspect output if rollback fails. It preserves the credentials and systemd units. It accepts 0.1.7 or 0.1.8, not earlier versions.
+The script validates the installed version and VU server, backs up the previous application and faces, temporarily stops the service, checks real telemetry, applies one real-data update and restores the previous active/stopped state. It attempts rollback on failure; inspect output if rollback fails. It preserves the credentials and systemd units. It accepts 0.1.7, 0.1.8 or 0.1.9, not earlier versions. The repository-sync revision of the script was syntax-checked but not run against Argus; check the backup and grid face before deployment. See the [Observatory deployment notes](../../argus-observatory/INSTALL.md) if installing the web companion.
 
 ## New installation (manual recovery / reconstruction)
 

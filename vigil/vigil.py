@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vigil 0.1.8 — local, read-only HA energy instrument."""
+"""Vigil 0.1.9 — local, read-only HA energy instrument."""
 import argparse
 import datetime as dt
 import getpass
@@ -17,7 +17,7 @@ import urllib.request
 import urllib.error
 import uuid
 
-VERSION = "0.1.8"
+VERSION = "0.1.9"
 CONFIG = Path("/etc/vigil/config.json")
 FACES = Path(__file__).resolve().parent / "faces"
 LOG = logging.getLogger("vigil")
@@ -267,6 +267,10 @@ HOME_MINOR_TICKS = (.25, .75, 1.25, 1.75, 3, 5, 7, 9)
 def scale_fraction(value, role):
     _, _, low, high, _ = ROLES[role]
     value = max(low, min(high, value))
+    if role == "grid":
+        magnitude = abs(value)
+        side = .5*magnitude if magnitude <= 1 else .5+.5*(magnitude-1)/9
+        return .5 + math.copysign(.5*side,value)
     if role == "solar":
         if value <= SOLAR_SCALE_BREAK_KW:
             return 0.5 * value / SOLAR_SCALE_BREAK_KW

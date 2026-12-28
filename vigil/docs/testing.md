@@ -1,7 +1,9 @@
 # Testing and backlog
 
 ## Automated
-Run `python3 -m unittest -v` from vigil/. The 42 tests cover unit conversion, bounds, mapping and monotonicity, grid polarity, timestamp validation, whole-source preference/fallback/recovery, HTTP transport contract, VU write contract and explicit bench safety. Test fixtures are not deployed telemetry. No HA token or VU device is needed for the unit suite.
+Run `python3 -m unittest -v` from vigil/. The 43 tests cover unit conversion, bounds, mapping and monotonicity, grid polarity, timestamp validation, whole-source preference/fallback/recovery, HTTP transport contract, VU write contract and explicit bench safety. Test fixtures are not deployed telemetry. No HA token or VU device is needed for the unit suite.
+
+The repository sync on 2026-12-28 ran all 43 successfully, including the new grid-scale symmetry/endpoints test. Phase 2 analytics and display-clock tests also passed. See the [Argus commissioning record](../../argus-observatory/README.md#results-and-validation). The updated upgrade script was syntax-checked only.
 
 ## Physical commissioning evidence
 | Check | Result |
@@ -14,7 +16,7 @@ Run `python3 -m unittest -v` from vigil/. The 42 tests cover unit conversion, bo
 | Solar 0.28 kW → 9% command | Verified |
 | Revised solar low output near 0.3 kW | Provisionally verified against NetZero |
 | Solar mid/high physical alignment | Pending |
-| Battery and grid precision across range | Pending |
+| Battery and grid precision across range | Pending; Dec 27 battery VU command matched telemetry, but actual movement was not independently measured |
 | VU command delivery after cached status mismatch | Intermittent issue, cause unresolved |
 | Fresh installation from current source | Not tested |
 | Long-duration reliability | Pending |

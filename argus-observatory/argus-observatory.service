@@ -1,0 +1,23 @@
+[Unit]
+Description=Argus Energy Observatory (read-only web dashboard)
+After=network-online.target vigil.service
+Wants=network-online.target
+
+[Service]
+User=vigil
+Group=vigil
+ExecStart=/usr/bin/python3 /opt/argus-observatory/observatory.py
+Restart=on-failure
+RestartSec=5
+StateDirectory=argus-observatory
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+[Install]
+WantedBy=multi-user.target

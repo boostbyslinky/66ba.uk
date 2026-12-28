@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argus · Wallboard</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/wallboard.css"><script defer src="/app.js"></script><script defer src="/wallboard.js"></script></head><body data-mode="wallboard">
+<header class="wb-header"><div class="brand"><span class="emblem">◉</span><div><h1>ARGUS</h1><p>66BA / ENERGY OBSERVATORY</p></div></div><div class="wb-clock"><strong id="wall-clock">—</strong><span id="wall-date">—</span></div><div class="wb-controls"><a class="navlink" href="/">Dashboard</a><a class="navlink" href="/cycle">Cycling TV</a><a class="navlink" href="/analytics">Analytics</a><button id="fullscreen" class="navlink" type="button">Full screen</button><div class="status"><strong id="connection">Connecting</strong><span id="updated">—</span></div></div></header>
+<main class="wb-main">
+<section class="wb-instrument" id="instruments" aria-label="Live instruments"></section>
+<div class="wb-columns">
+<section class="panel wb-left"><h2>Storage & tariff</h2><div class="wb-metrics" id="wb-storage"></div><div class="wb-rule"></div><h2>Efficiency & EV</h2><div class="wb-metrics" id="wb-efficiency"></div></section>
+<section class="panel wb-centre"><div class="wb-heading"><h2>Energy flow</h2><small id="wb-source">—</small></div><div class="wb-flow" id="flow"></div><div class="wb-heading wb-chart-title"><h2>Power · 24h</h2><div id="wb-legend" class="wb-legend"></div></div><svg id="wb-power" role="img" aria-label="Last 24 hours of recorded power" viewBox="0 0 640 150" preserveAspectRatio="none"></svg><div class="wb-heading wb-chart-title"><h2>Battery · 24h</h2><small>State of charge (%)</small></div><svg id="wb-soc" role="img" aria-label="Last 24 hours of recorded state of charge" viewBox="0 0 640 94" preserveAspectRatio="none"></svg></section>
+<section class="panel wb-right"><div class="wb-heading"><h2>Today</h2><small id="wb-coverage">—</small></div><div class="wb-metrics" id="wb-today"></div><div class="wb-rule"></div><div class="wb-heading"><h2>Energy almanac</h2><small>kWh · recorded</small></div><div class="wb-table"><table><thead><tr><th></th><th>Week</th><th>Month</th><th>Year</th></tr></thead><tbody id="wb-almanac"></tbody></table></div></section>
+</div>
+</main>
+<footer class="wb-footer"><div id="wb-health">Awaiting telemetry</div><span>Recorded estimates · gaps excluded · no control functions</span></footer>
+</body></html>

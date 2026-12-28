@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.9 — 2026-12-27
+- Symmetric expanded centre-zero grid scale; −10/−1/0/+1/+10 kW maps to 0/25/50/75/100% travel.
+- Grid e-paper face updated; solar, house and battery unchanged. Argus web gauges use the same scale.
+- Codex commissioning verified actual telemetry and four detected gauges; battery command delivery matched telemetry, not independent physical movement.
+- Repository sync 2026-12-28: 43 unit tests passed including grid endpoints, symmetry and monotonicity. Grid PNG recreated using the previous face and Phase 2 tick generator; not byte-compared to installed image. Upgrade script version guard updated and shell syntax checked, not executed.
+
 ## 0.1.8 — 2026-12-24
 - Solar-only artwork geometry corrected against the measured 0/50/100% bench photographs.
 - Mathematics, source selection and remaining faces unchanged.
